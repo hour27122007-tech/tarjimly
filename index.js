@@ -52,3 +52,4 @@ app.post("/translate", upload.single("video"), async (req, res)=>{
 });
 app.get("/download/:file", (req, res)=>{ const downloads = path.join(os.tmpdir(), "tarjimly-downloads"); const filename = path.basename(req.params.file); const file = path.join(downloads, filename); if(!fs.existsSync(file)) return res.status(404).send("انتهت صلاحية رابط التنزيل."); res.download(file, "Tarjimly-Arabic.mp4", ()=>{ try{ fs.unlinkSync(file); }catch(_){} }); });
 const PORT = process.env.PORT || 3000; app.listen(PORT, ()=> console.log("Tarjimly AI is running on port " + PORT));
+
